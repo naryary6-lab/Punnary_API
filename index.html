@@ -70,9 +70,15 @@
     @keyframes splashSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
     .fade-in { animation: fadeIn 0.3s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    /* ===== Blurry page background: change the file name or blur amount here ===== */
+    body::before {
+      content: ""; position: fixed; inset: -12px; z-index: -1; pointer-events: none;
+      background: url('green_gold_lotus_wallpaper_small.png') top center / 600px auto repeat;
+      filter: blur(3px);
+    }
   </style>
 </head>
-<body class="bg-banana-bg text-gray-800 font-sans antialiased m-0 p-0 pb-28 min-h-screen flex flex-col selection:bg-banana-green selection:text-white" style="background: #FBF0D9 url('green_gold_lotus_wallpaper_small.png') top center / 600px auto repeat;">
+<body class="bg-banana-bg text-gray-800 font-sans antialiased m-0 p-0 pb-28 min-h-screen flex flex-col selection:bg-banana-green selection:text-white">
   <!-- 🎬 SPLASH / LOADING SCREEN (random background video on every open) -->
   <div id="splash-screen" class="fixed inset-0 overflow-hidden" style="z-index: 3000; background: #0d0d0d;">
     <video id="splash-video" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="auto"></video>
@@ -400,7 +406,7 @@
   </main>
 
   <!-- VIEW 2: MENU (Horizontal Banner Products List) -->
-    <main id="menu-view" class="max-w-xl mx-auto w-full hidden flex-grow bg-banana-bg fade-in" style="background: url"green_gold_lotus_wallpaper_small.png" top center / 100% auto repeat-y;">
+    <main id="menu-view" class="max-w-xl mx-auto w-full hidden flex-grow fade-in">
     <!-- Sub-Header Title -->
     <div class="bg-banana-bg/95 backdrop-blur-md px-4 py-3 sticky top-[72px] z-30 border-b border-banana-green/20 flex items-center justify-between">
       <h2 id="menu-title" class="font-display font-bold text-banana-darkgreen text-xl truncate">ម៉ឺនុយ</h2>
