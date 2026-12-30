@@ -40,25 +40,7 @@
     ::-webkit-scrollbar-track { background: #f1f1f1; }
     ::-webkit-scrollbar-thumb { background: #62954A; border-radius: 10px; }
     
-    /* ===== Dessert-menu theme: cream paper + olive wave + dark plates ===== */
-    .menu-wave {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M41 0 C35 14 47 28 40 44 C33 60 46 76 39 92 C34 106 43 118 41 130 L100 130 L100 0 Z' fill='%23DDECD1'/%3E%3Cpath d='M44 0 C38 14 50 28 43 44 C36 60 49 76 42 92 C37 106 46 118 44 130 L100 130 L100 0 Z' fill='%2362954A'/%3E%3C/svg%3E");
-      background-size: 100% 560px;
-      background-repeat: repeat-y;
-    }
-    .plate {
-      background: #3A4034;
-      padding: 7px;
-      box-shadow: 0 12px 24px rgba(30,45,25,0.35), inset 0 0 0 2px rgba(255,255,255,0.07);
-    }
-    /* ===== Depth photo (no plate): stacked card + layered shadows ===== */
-    .depth-photo {
-      box-shadow: 0 22px 32px -10px rgba(15,35,12,0.55), 0 10px 16px -6px rgba(15,35,12,0.3), 0 0 0 1px rgba(255,255,255,0.5);
-    }
-    .depth-back {
-      background: linear-gradient(135deg, #E6F1DA, #BFD8AC);
-      box-shadow: 0 10px 18px -8px rgba(15,35,12,0.35);
-    }
+    /* ===== Dessert-menu theme: cream paper ===== */
     /* ===== Chip showcase (ចេកបំពងស្រួយ) ===== */
     #chip-hit { -webkit-tap-highlight-color: transparent; }
     #chip-spin { filter: drop-shadow(0 14px 16px rgba(40,30,10,0.35)); }
@@ -446,8 +428,8 @@
         </div>
     </div>
 
-    <!-- Product List Container (plate cards on cream + olive wave) -->
-    <div id="product-list" class="menu-wave px-4 pt-4 pb-8 space-y-6">
+    <!-- Product List Container (photo cards on plain cream) -->
+    <div id="product-list" class="px-4 pt-4 pb-8 space-y-6">
       <!-- Injected via JS -->
     </div>
   </main>
@@ -772,7 +754,7 @@
         return;
       }
       if (featuresEl) featuresEl.classList.remove('hidden');
-      listEl.className = 'menu-wave px-4 pt-4 pb-8 space-y-6';
+      listEl.className = 'px-4 pt-4 pb-8 space-y-6';
       listEl.innerHTML = "";
 
       let groupedProducts = {};
@@ -787,7 +769,6 @@
         }
       }
 
-      let photoCount = 0;
       for (let groupName in groupedProducts) {
         listEl.innerHTML += `
           <div class="flex justify-center pt-2">
@@ -800,46 +781,30 @@
         groupedProducts[groupName].forEach(p => {
           let qty = cart[p.key] || 0;
           let videoBtnHtml = p.video ? `
-            <button onclick="event.stopPropagation(); openVideoModal('${p.video}', '${p.name}')" class="mt-2 text-[10px] font-bold text-white bg-black/20 border border-white/40 rounded-full px-2.5 py-1 active:scale-95 transition-transform">
+            <button onclick="event.stopPropagation(); openVideoModal('${p.video}', '${p.name}')" class="mt-2 text-[10px] font-bold text-banana-darkgreen bg-white border border-banana-green/40 rounded-full px-2.5 py-1 active:scale-95 transition-transform">
               ▶ មើលវីដេអូ
             </button>
           ` : '';
 
-          // ដំណាប់ចេក សម្ងួត: full photo with depth (no plate, nothing cropped away)
-          // other sections: round photo on a dark plate
-          let photoHtml;
-          if (catId === 'cat1') {
-            const tilt = (photoCount++ % 2 === 0) ? -2 : 2;
-            photoHtml = `
-              <div class="relative" style="transform: rotate(${tilt}deg);">
-                <div class="depth-back absolute inset-0 rounded-[1.9rem]" style="transform: rotate(${-tilt * 2.5}deg) translate(${tilt * 3}px, 6px);"></div>
-                <div class="depth-photo relative aspect-square rounded-[1.9rem] overflow-hidden bg-gray-300">
-                  <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" style="transform: scale(1.04);">
-                  <div class="absolute inset-0 pointer-events-none rounded-[1.9rem]" style="background: linear-gradient(160deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 35%, rgba(0,0,0,0.22) 100%);"></div>
-                </div>
-              </div>`;
-          } else {
-            photoHtml = `
-              <div class="plate rounded-full">
-                <div class="aspect-square rounded-full overflow-hidden bg-gray-300">
-                  <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
-                </div>
-              </div>`;
-          }
+          // one flat photo: no circle, no plate, no card behind it
+          const photoHtml = `
+            <div class="rounded-2xl overflow-hidden bg-gray-300 shadow-lg">
+              <img src="${p.image}" alt="${p.name}" class="block w-full h-auto">
+            </div>`;
 
           listEl.innerHTML += `
-            <div class="flex items-center gap-[4%]">
+            <div class="flex flex-col gap-3">
 
-              <!-- Round plate photo (tap for details) -->
-              <div class="w-1/2 shrink-0 cursor-pointer active:scale-95 transition-transform" onclick="openProductModal('${p.key}')">
+              <!-- Product photo (tap for details) -->
+              <div class="w-full cursor-pointer active:scale-[0.98] transition-transform" onclick="openProductModal('${p.key}')">
                 ${photoHtml}
               </div>
 
-              <!-- Details on the olive wave -->
-              <div class="flex-1 min-w-0 flex flex-col items-start text-white">
+              <!-- Product details -->
+              <div class="w-full flex flex-col items-start text-banana-darkgreen">
                 <h3 class="font-display m-0 text-[17px] font-bold leading-snug">${p.name}</h3>
-                <p class="m-0 mt-1 text-[11px] leading-snug text-white/95 line-clamp-3">${p.desc || ''}</p>
-                <div class="font-display mt-1.5 text-xl font-bold text-[#FFF3C4]">${p.price.toLocaleString()} ៛</div>
+                <p class="m-0 mt-1 text-[11px] leading-snug text-gray-600 line-clamp-3">${p.desc || ''}</p>
+                <div class="font-display mt-1.5 text-xl font-bold text-banana-darkgreen">${p.price.toLocaleString()} ៛</div>
 
                 <div class="mt-2 inline-flex items-center gap-2 bg-banana-bg rounded-full p-1 shadow-md" onclick="event.stopPropagation()">
                   <button onclick="changeQty('${p.key}', -1)" class="w-8 h-8 flex justify-center items-center bg-white text-banana-darkgreen rounded-full border border-banana-green/30 active:bg-banana-sage font-bold text-xl leading-none transition-colors">−</button>
